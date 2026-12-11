@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { QuoteModal } from "@/components/QuoteModal";
 import { FloatingQuickActions } from "@/components/FloatingQuickActions";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -51,8 +52,9 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         <QuoteProvider>
+          <ScrollToTop />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 overflow-x-clip">{children}</main>
           <Footer />
           <QuoteModal />
           <FloatingQuickActions />

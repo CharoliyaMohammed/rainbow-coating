@@ -70,15 +70,15 @@ export function HomeClient() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center">
+        <div className="relative flex min-h-[480px] items-center sm:min-h-[580px] lg:min-h-[640px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={slideIdx}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.7 }}
-              className="absolute inset-0"
+              transition={{ duration: 0.6 }}
+              className="pointer-events-none absolute inset-0 overflow-hidden"
             >
               <img
                 src={currentSlide.image}
@@ -89,7 +89,7 @@ export function HomeClient() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:py-16 lg:py-24">
             <div className="max-w-3xl">
               <motion.div
                 key={`eyebrow-${slideIdx}`}
@@ -140,31 +140,31 @@ export function HomeClient() {
               </div>
 
               {/* Trust Metrics Strip */}
-              <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 sm:max-w-xl">
+              <div className="mt-10 grid grid-cols-3 gap-3 border-t border-white/10 pt-5 sm:mt-12 sm:max-w-xl sm:gap-4 sm:pt-6">
                 <div>
-                  <p className="font-mono text-xl font-extrabold text-cyan-400 sm:text-2xl">
+                  <p className="font-mono text-lg font-extrabold text-cyan-400 sm:text-2xl">
                     6,300+
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">Sq. Ft. Facility</p>
+                  <p className="mt-0.5 text-[11px] text-slate-400 sm:text-xs">Sq. Ft. Facility</p>
                 </div>
                 <div>
-                  <p className="font-mono text-xl font-extrabold text-amber-400 sm:text-2xl">
+                  <p className="font-mono text-lg font-extrabold text-amber-400 sm:text-2xl">
                     13+
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">Coating Services</p>
+                  <p className="mt-0.5 text-[11px] text-slate-400 sm:text-xs">Coating Services</p>
                 </div>
                 <div>
-                  <p className="font-mono text-xl font-extrabold text-rose-400 sm:text-2xl">
+                  <p className="font-mono text-lg font-extrabold text-rose-400 sm:text-2xl">
                     7-Tank
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">Phosphating Line</p>
+                  <p className="mt-0.5 text-[11px] text-slate-400 sm:text-xs">Phosphating Line</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Slide Controls */}
-          <div className="absolute bottom-6 right-4 z-20 flex items-center gap-2 sm:right-8">
+          <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2 sm:bottom-6 sm:right-8">
             <Tooltip content="Previous slide" position="top">
               <button
                 type="button"
@@ -292,13 +292,13 @@ export function HomeClient() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-7 flex flex-wrap gap-2 sm:mt-8">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:px-4 sm:py-2 sm:text-sm ${
                   activeCategory === cat
                     ? "bg-slate-900 text-white shadow-md"
                     : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"

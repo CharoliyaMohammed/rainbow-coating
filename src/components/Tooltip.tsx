@@ -29,7 +29,7 @@ export function Tooltip({
       {visible && (
         <span
           role="tooltip"
-          className={`pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-xl ring-1 ring-white/15 ${
+          className={`pointer-events-none absolute left-1/2 z-50 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-xl ring-1 ring-white/15 md:block ${
             position === "top" ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >

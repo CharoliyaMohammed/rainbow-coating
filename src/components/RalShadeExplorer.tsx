@@ -31,7 +31,7 @@ export function RalShadeExplorer() {
               Satin Matte, and Fine Texture finishes before requesting your batch quote.
             </p>
 
-            <div className="grid grid-cols-4 gap-3 sm:grid-cols-6">
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6 sm:gap-3">
               {ralSwatches.map((swatch) => {
                 const active = swatch.code === selected.code;
                 return (
@@ -50,7 +50,7 @@ export function RalShadeExplorer() {
                         className="h-9 w-full rounded-lg ring-1 ring-white/15 transition-transform group-hover:scale-[1.03]"
                         style={{ backgroundColor: swatch.hex }}
                       />
-                      <span className="mt-2 font-mono text-[10px] font-semibold text-slate-300">
+                      <span className="mt-2 whitespace-nowrap font-mono text-[10px] font-semibold text-slate-300">
                         {swatch.code}
                       </span>
                     </button>
