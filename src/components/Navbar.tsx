@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Clock,
   ExternalLink,
+  FileText,
   FlaskConical,
   Home,
   Layers,
@@ -17,7 +18,6 @@ import {
   MapPin,
   Menu,
   Phone,
-  Sparkles,
   X,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -25,6 +25,7 @@ import { siteConfig } from "@/config/site";
 import { servicesData } from "@/data/services";
 import { useQuoteModal } from "./QuoteContext";
 import { Tooltip } from "./Tooltip";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -45,16 +46,7 @@ export function Navbar() {
     setServicesDropdownOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
+  useBodyScrollLock(mobileOpen);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -229,8 +221,8 @@ export function Navbar() {
                   onClick={() => openQuoteModal()}
                   className="hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-slate-900/15 transition hover:bg-slate-800 sm:inline-flex"
                 >
-                  <Sparkles className="h-4 w-4 text-amber-400" />
-                  <span>Get Started</span>
+                  <FileText className="h-4 w-4 text-cyan-400" />
+                  <span>Get Free Quote</span>
                 </button>
               </Tooltip>
 
@@ -263,7 +255,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+              className="fixed inset-0 touch-none bg-slate-950/60 backdrop-blur-sm"
             />
 
             {/* Drawer Panel */}
@@ -289,7 +281,7 @@ export function Navbar() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-4">
                 <nav className="space-y-1.5" aria-label="Mobile Menu Links">
                   <Link
                     href="/"
@@ -431,10 +423,10 @@ export function Navbar() {
                     setMobileOpen(false);
                     openQuoteModal();
                   }}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-md"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-slate-800"
                 >
-                  <Sparkles className="h-4 w-4 text-amber-400" />
-                  <span>Request a Coating Quote</span>
+                  <FileText className="h-4 w-4 text-cyan-400" />
+                  <span>Get Free Quote</span>
                 </button>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                   <a

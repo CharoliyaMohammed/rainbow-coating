@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Phone, Sparkles } from "lucide-react";
+import { FileText, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useQuoteModal } from "./QuoteContext";
 import { Tooltip } from "./Tooltip";
@@ -29,7 +29,7 @@ export function FloatingQuickActions() {
           onClick={() => openQuoteModal()}
           className="inline-flex h-12 items-center gap-2 rounded-full bg-slate-900 px-4 text-xs font-bold text-white shadow-xl shadow-slate-900/30 ring-2 ring-white/80 transition hover:scale-[1.03] hover:bg-slate-800 sm:text-sm"
         >
-          <Sparkles className="h-4 w-4 text-amber-400" />
+          <FileText className="h-4 w-4 text-cyan-400" />
           <span>Get Quote</span>
         </button>
       </Tooltip>

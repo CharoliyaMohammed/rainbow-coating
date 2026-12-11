@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Palette, Sparkles } from "lucide-react";
+import { FileText, Palette } from "lucide-react";
 import { ralSwatches, RalSwatch } from "@/data/ral-colors";
 import { useQuoteModal } from "./QuoteContext";
 import { Tooltip } from "./Tooltip";
@@ -126,7 +126,7 @@ export function RalShadeExplorer() {
                   }
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <FileText className="h-4 w-4" />
                   <span>Request Quote for {selected.code}</span>
                 </button>
               </div>

@@ -7,9 +7,11 @@ import { useQuoteModal } from "./QuoteContext";
 import { servicesData } from "@/data/services";
 import { ralSwatches } from "@/data/ral-colors";
 import { CustomSelect } from "./CustomSelect";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 export function QuoteModal() {
   const { isOpen, preselectedService, preselectedRal, closeQuoteModal } = useQuoteModal();
+  useBodyScrollLock(isOpen);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -126,7 +128,7 @@ export function QuoteModal() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6">
               {status === "success" ? (
                 <div className="py-6 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">

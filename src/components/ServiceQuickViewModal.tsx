@@ -3,10 +3,11 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Sparkles, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText, X } from "lucide-react";
 import { ServiceItem } from "@/data/services";
 import { useQuoteModal } from "./QuoteContext";
 import { SmartImage } from "./SmartImage";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface ServiceQuickViewModalProps {
   service: ServiceItem | null;
@@ -18,6 +19,7 @@ export function ServiceQuickViewModal({
   onClose,
 }: ServiceQuickViewModalProps) {
   const { openQuoteModal } = useQuoteModal();
+  useBodyScrollLock(Boolean(service));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -74,7 +76,7 @@ export function ServiceQuickViewModal({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto overscroll-contain">
               <div className="relative h-48 w-full bg-slate-900 sm:h-60">
                 <SmartImage
                   src={service.image}
@@ -132,8 +134,8 @@ export function ServiceQuickViewModal({
                     }}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                   >
-                    <Sparkles className="h-4 w-4 text-amber-400" />
-                    <span>Request Quote</span>
+                    <FileText className="h-4 w-4 text-cyan-400" />
+                    <span>Get Free Quote</span>
                   </button>
                   <Link
                     href={service.href ?? `/services/${service.slug}`}

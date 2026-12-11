@@ -11,7 +11,6 @@ import {
   Layers,
   Phone,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ServiceCategory, ServiceItem, servicesData } from "@/data/services";
@@ -98,7 +97,7 @@ export function HomeClient() {
                 transition={{ duration: 0.4 }}
                 className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-300 backdrop-blur-md"
               >
-                <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
                 <span>{currentSlide.eyebrow}</span>
               </motion.div>
 
