@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { servicesData } from "@/data/services";
+import { CustomSelect } from "./CustomSelect";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -107,7 +108,7 @@ export function ContactForm() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder="+91 98708 01884"
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/20"
           />
         </div>
@@ -131,17 +132,15 @@ export function ContactForm() {
           <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
             Service Required
           </label>
-          <select
+          <CustomSelect
+            ariaLabel="Service Required"
             value={service}
-            onChange={(e) => setService(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/20"
-          >
-            {servicesData.map((s) => (
-              <option key={s.slug} value={s.title}>
-                {s.title}
-              </option>
-            ))}
-          </select>
+            onChange={setService}
+            options={servicesData.map((s) => ({
+              value: s.title,
+              label: s.title,
+            }))}
+          />
         </div>
       </div>
 

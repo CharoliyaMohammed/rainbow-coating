@@ -49,38 +49,40 @@ export function ServiceQuickViewModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10"
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10"
           >
-            <div className="rainbow-bar h-1.5 w-full" />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close quick view"
-              className="absolute right-4 top-5 z-20 rounded-full bg-slate-950/70 p-2 text-white backdrop-blur transition hover:bg-slate-950"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="rainbow-bar h-1.5 w-full shrink-0" />
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 bg-white px-5 py-3.5 sm:px-6">
+              <div className="min-w-0">
+                <span className="inline-block rounded-full bg-cyan-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cyan-800">
+                  {service.category}
+                </span>
+                <h2
+                  id="quick-view-title"
+                  className="mt-0.5 truncate text-base font-extrabold text-slate-900 sm:text-lg"
+                >
+                  {service.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close quick view"
+                className="shrink-0 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-            <div className="max-h-[85vh] overflow-y-auto">
-              <div className="relative h-56 w-full bg-slate-900 sm:h-64">
+            <div className="flex-1 overflow-y-auto">
+              <div className="relative h-48 w-full bg-slate-900 sm:h-60">
                 <SmartImage
                   src={service.image}
                   alt={service.title}
                   eager
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
-                <div className="absolute bottom-4 left-6 right-6">
-                  <span className="inline-block rounded-full bg-cyan-500/20 px-3 py-0.5 text-xs font-semibold text-cyan-300 ring-1 ring-cyan-400/30">
-                    {service.category}
-                  </span>
-                  <h2
-                    id="quick-view-title"
-                    className="mt-1.5 text-xl font-extrabold text-white sm:text-2xl"
-                  >
-                    {service.title}
-                  </h2>
-                </div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
               </div>
 
               <div className="space-y-6 p-6">

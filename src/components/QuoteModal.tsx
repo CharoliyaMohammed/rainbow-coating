@@ -6,6 +6,7 @@ import { CheckCircle2, Loader2, Send, X } from "lucide-react";
 import { useQuoteModal } from "./QuoteContext";
 import { servicesData } from "@/data/services";
 import { ralSwatches } from "@/data/ral-colors";
+import { CustomSelect } from "./CustomSelect";
 
 export function QuoteModal() {
   const { isOpen, preselectedService, preselectedRal, closeQuoteModal } = useQuoteModal();
@@ -103,15 +104,15 @@ export function QuoteModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10"
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10"
           >
-            <div className="rainbow-bar h-1.5 w-full" />
-            <div className="flex items-start justify-between border-b border-slate-100 px-6 py-4">
+            <div className="rainbow-bar h-1.5 w-full shrink-0" />
+            <div className="flex shrink-0 items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
               <div>
-                <h2 id="quote-modal-title" className="text-xl font-bold text-slate-900">
+                <h2 id="quote-modal-title" className="text-lg font-bold text-slate-900 sm:text-xl">
                   Request a Coating Quote
                 </h2>
-                <p className="mt-0.5 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                   Fast turnaround for industrial &amp; architectural batches.
                 </p>
               </div>
@@ -125,7 +126,7 @@ export function QuoteModal() {
               </button>
             </div>
 
-            <div className="max-h-[80vh] overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6">
               {status === "success" ? (
                 <div className="py-6 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
@@ -180,7 +181,7 @@ export function QuoteModal() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 98708 01884"
                         className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/20"
                       />
                     </div>
@@ -219,34 +220,33 @@ export function QuoteModal() {
                       <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
                         Service Required
                       </label>
-                      <select
+                      <CustomSelect
+                        ariaLabel="Service Required"
                         value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/20"
-                      >
-                        {servicesData.map((s) => (
-                          <option key={s.slug} value={s.title}>
-                            {s.title}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={setService}
+                        options={servicesData.map((s) => ({
+                          value: s.title,
+                          label: s.title,
+                        }))}
+                      />
                     </div>
                     <div>
                       <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600">
                         RAL Shade (Optional)
                       </label>
-                      <select
+                      <CustomSelect
+                        ariaLabel="RAL Shade"
                         value={ralCode}
-                        onChange={(e) => setRalCode(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/20"
-                      >
-                        <option value="">Any / Custom Shade</option>
-                        {ralSwatches.map((r) => (
-                          <option key={r.code} value={`${r.code} - ${r.name}`}>
-                            {r.code} — {r.name}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={setRalCode}
+                        placeholder="Any / Custom Shade"
+                        options={[
+                          { value: "", label: "Any / Custom Shade" },
+                          ...ralSwatches.map((r) => ({
+                            value: `${r.code} - ${r.name}`,
+                            label: `${r.code} — ${r.name}`,
+                          })),
+                        ]}
+                      />
                     </div>
                   </div>
 

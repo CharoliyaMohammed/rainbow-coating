@@ -70,7 +70,7 @@ export function HomeClient() {
     <>
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="relative flex min-h-[480px] items-center sm:min-h-[580px] lg:min-h-[640px]">
+        <div className="relative flex h-[560px] items-center sm:h-[580px] lg:h-[620px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={slideIdx}
@@ -107,7 +107,7 @@ export function HomeClient() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.05 }}
-                className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl"
+                className="mt-4 text-2xl font-extrabold leading-[1.15] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-6xl"
               >
                 {currentSlide.title}
               </motion.h1>
